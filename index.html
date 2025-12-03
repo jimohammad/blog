@@ -1,0 +1,2915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>goinfo.info – Advanced Knowledge Journal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="goinfo.info - Your personal knowledge journal for tracking tech trends, AI insights, mobile developments, and business strategies.">
+  <meta name="keywords" content="knowledge journal, tech trends, AI, mobile, business insights, productivity">
+  <meta name="author" content="goinfo.info">
+  <meta property="og:title" content="goinfo.info – Advanced Knowledge Journal">
+  <meta property="og:description" content="Your personal knowledge journal for tracking tech trends and insights.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='50%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%230284c7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' rx='22' width='100' height='100'/%3E%3Ctext x='50' y='68' text-anchor='middle' fill='white' font-family='system-ui' font-size='52' font-weight='700'%3EG%3C/text%3E%3C/svg%3E">
+  
+  <!-- Fonts - Mac Style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=SF+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script>window.__TAILWIND_DISABLE_WARNING__ = true;</script>
+  <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'sans-serif'],
+            body: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'sans-serif'],
+            mono: ['SF Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            // Modern Light Blue Theme
+            sky: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#b9e6fe',
+              300: '#7cd4fd',
+              400: '#36bffa',
+              500: '#0ba5ec',
+              600: '#0086c9',
+              700: '#026aa2',
+              800: '#065986',
+              900: '#0b4a6f',
+            },
+            slate: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#94a3b8',
+              500: '#64748b',
+              600: '#475569',
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+
+  <style>
+    :root {
+      /* ═══════════════════════════════════════════════════
+         ✨ MODERN LIGHT BLUE THEME - Dark Header Edition
+         ═══════════════════════════════════════════════════ */
+      
+      /* Backgrounds */
+      --bg-body: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #e0f7fa 100%);
+      --bg-primary: #ffffff;
+      --bg-secondary: #f0f9ff;
+      --bg-card: rgba(255, 255, 255, 0.95);
+      --bg-hover: #e0f2fe;
+      --bg-input: #ffffff;
+      
+      /* Dark Header */
+      --header-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      --header-text: #f8fafc;
+      --header-muted: #94a3b8;
+      --header-border: rgba(255, 255, 255, 0.1);
+      
+      /* Dark Footer */
+      --footer-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      --footer-text: #f8fafc;
+      --footer-muted: #94a3b8;
+      --footer-link: #38bdf8;
+      
+      /* Dark Text Colors */
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --text-inverse: #ffffff;
+      
+      /* Borders */
+      --border: rgba(14, 165, 233, 0.15);
+      --border-strong: rgba(14, 165, 233, 0.3);
+      
+      /* Sky Blue Accent */
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --accent-light: #e0f2fe;
+      --accent-lighter: #f0f9ff;
+      --accent-dark: #0369a1;
+      --accent-glow: rgba(14, 165, 233, 0.4);
+      
+      /* Gradients */
+      --gradient-primary: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 50%, #0284c7 100%);
+      --gradient-accent: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 50%, #0ea5e9 100%);
+      --gradient-card: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      
+      /* Status */
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      
+      /* Shadows */
+      --shadow-sm: 0 2px 4px rgba(14, 165, 233, 0.06), 0 1px 2px rgba(14, 165, 233, 0.04);
+      --shadow-md: 0 4px 12px rgba(14, 165, 233, 0.08), 0 2px 6px rgba(14, 165, 233, 0.04);
+      --shadow-lg: 0 12px 24px rgba(14, 165, 233, 0.12), 0 4px 8px rgba(14, 165, 233, 0.06);
+      --shadow-xl: 0 24px 48px rgba(14, 165, 233, 0.15);
+      --shadow-glow: 0 0 30px rgba(14, 165, 233, 0.25);
+      --shadow-accent: 0 8px 24px rgba(14, 165, 233, 0.35);
+      
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+    }
+    
+    .dark {
+      --bg-body: linear-gradient(135deg, #0c4a6e 0%, #0f172a 50%, #0c4a6e 100%);
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: rgba(30, 41, 59, 0.95);
+      --bg-hover: #334155;
+      --bg-input: #1e293b;
+      
+      --header-bg: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+      --footer-bg: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+      
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #64748b;
+      
+      --border: rgba(56, 189, 248, 0.2);
+      --border-strong: rgba(56, 189, 248, 0.4);
+      
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-light: rgba(56, 189, 248, 0.2);
+      --accent-lighter: rgba(56, 189, 248, 0.1);
+      --accent-dark: #0ea5e9;
+      --accent-glow: rgba(56, 189, 248, 0.5);
+      
+      --gradient-primary: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 50%, #0ea5e9 100%);
+      
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.5);
+      --shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 40px rgba(56, 189, 248, 0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      background: var(--bg-body);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 80% 50% at 20% -20%, rgba(14, 165, 233, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(56, 189, 248, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    ::selection { background: var(--accent-light); color: var(--accent-dark); }
+
+    /* Dark Header */
+    /* Dark Header - Attractive & Modern */
+    .dark-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3), 0 0 50px rgba(14, 165, 233, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .dark-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(ellipse 80% 50% at 20% 0%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(14, 165, 233, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    
+    .dark-header .header-logo { 
+      color: #ffffff;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+    }
+    .dark-header .header-subtitle { 
+      color: #94a3b8;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .dark-header .header-btn { 
+      color: #94a3b8;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      transition: all 0.25s ease;
+    }
+    .dark-header .header-btn:hover { 
+      color: #ffffff; 
+      background: rgba(56, 189, 248, 0.2);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    /* Header Logo Animation */
+    .header-logo-box {
+      background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 50%, #0284c7 100%);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.5), 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .header-logo-box:hover {
+      transform: scale(1.05) rotate(-3deg);
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.7), 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+    
+    /* Header Search Bar */
+    .header-search {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    
+    .header-search:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+    }
+    
+    /* Header Action Buttons */
+    .header-action-btn {
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: all 0.25s ease;
+    }
+    
+    .header-action-btn.primary {
+      background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+    }
+    
+    .header-action-btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(14, 165, 233, 0.5);
+    }
+    
+    .header-action-btn.secondary {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+    }
+    
+    .header-action-btn.secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+    
+    /* Header Filter Pills */
+    .header-filter-pill {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    
+    .header-filter-pill:hover {
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    
+    .header-filter-pill.active {
+      background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 3rem 0 2rem;
+    }
+    .footer-link { color: var(--footer-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-link:hover { color: var(--footer-link); }
+    .social-icon {
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--footer-muted);
+      transition: all 0.25s ease;
+    }
+    .social-icon:hover {
+      background: var(--accent);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.4);
+    }
+
+    /* Reading Progress */
+    #reading-progress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: var(--gradient-primary);
+      z-index: 100;
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card:hover {
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    /* Utilities */
+    .text-primary { color: var(--text-primary); }
+    .text-secondary { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+    .bg-primary { background: var(--bg-primary); }
+    .bg-secondary { background: var(--bg-secondary); }
+    .bg-card { background: var(--bg-card); }
+    .border-themed { border-color: var(--border); }
+
+    /* Glass (for modals) */
+    .glass {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px) saturate(180%);
+    }
+    .dark .glass { background: rgba(15, 23, 42, 0.9); }
+
+    /* Command Palette */
+    .command-palette {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-xl), var(--shadow-glow);
+      border-radius: var(--radius-lg);
+    }
+
+    /* Inputs */
+    .mac-input {
+      background: var(--bg-input);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+    }
+    .mac-input::placeholder { color: var(--text-muted); }
+    .mac-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-light);
+    }
+
+    /* Buttons */
+    .mac-btn {
+      background: var(--gradient-primary);
+      color: var(--text-inverse);
+      border: none;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      padding: 12px 24px;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: all 0.25s ease;
+    }
+    .mac-btn:hover {
+      box-shadow: var(--shadow-accent);
+      transform: translateY(-2px);
+    }
+    .mac-btn:active { transform: translateY(0) scale(0.98); }
+
+    .mac-btn-secondary {
+      background: var(--bg-primary);
+      color: var(--accent);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      padding: 10px 20px;
+      transition: all 0.25s ease;
+    }
+    .mac-btn-secondary:hover {
+      background: var(--accent-light);
+      border-color: var(--accent);
+    }
+
+    /* Markdown Preview */
+    .markdown-preview h1 { font-size: 2rem; font-weight: 700; color: var(--text-primary); margin: 1.5em 0 0.5em; }
+    .markdown-preview h2 { font-size: 1.5rem; font-weight: 600; color: var(--text-primary); margin: 1.25em 0 0.5em; }
+    .markdown-preview h3 { font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin: 1em 0 0.5em; }
+    .markdown-preview p { margin: 1em 0; line-height: 1.8; color: var(--text-secondary); }
+    .markdown-preview ul, .markdown-preview ol { margin: 1em 0; padding-left: 1.5em; }
+    .markdown-preview li { margin: 0.5em 0; line-height: 1.7; color: var(--text-secondary); }
+    .markdown-preview code { 
+      font-family: 'SF Mono', monospace;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      padding: 0.2em 0.5em;
+      border-radius: 6px;
+    }
+    .markdown-preview pre { background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); }
+    .markdown-preview pre code { background: none; color: var(--text-primary); }
+    .markdown-preview blockquote { border-left: 4px solid var(--accent); padding: 1rem 1.5rem; background: var(--accent-lighter); border-radius: 0 var(--radius-md) var(--radius-md) 0; color: var(--text-secondary); font-style: italic; margin: 1.5em 0; }
+    .markdown-preview a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .markdown-preview a:hover { text-decoration: underline; }
+
+    /* Toast */
+    .toast {
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      animation: toastIn 0.4s ease, toastOut 0.3s ease 2.7s forwards;
+    }
+    @keyframes toastIn { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes toastOut { from { opacity: 1; } to { opacity: 0; transform: translateX(30px); } }
+
+    /* Stat Numbers */
+    .stat-number { animation: countUp 0.6s ease; color: var(--accent); font-weight: 700; }
+    @keyframes countUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Pinned Badge */
+    .pinned-badge { background: var(--gradient-primary); box-shadow: var(--shadow-sm); }
+
+    /* Category Pills */
+    .category-pill { transition: all 0.25s ease; border-radius: var(--radius-full); }
+    .category-pill:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .category-pill.active { box-shadow: 0 0 0 3px var(--accent); }
+
+    /* Reaction Buttons */
+    .reaction-btn { transition: all 0.2s ease; border-radius: var(--radius-md); padding: 8px 12px; }
+    .reaction-btn:hover { transform: scale(1.15); background: var(--accent-light); }
+    .reaction-btn.active { background: var(--accent-light); }
+
+    /* Calendar */
+    .calendar-day { transition: all 0.2s ease; border-radius: 6px; }
+    .calendar-day:hover { background: var(--gradient-primary); color: white; transform: scale(1.15); }
+    .calendar-day.has-posts { background: var(--accent-light); color: var(--accent); font-weight: 600; }
+
+    /* Draft Pulse */
+    .draft-pulse { animation: pulse 2s ease infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+    /* Keyboard */
+    kbd {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-family: 'SF Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      box-shadow: 0 2px 0 var(--border);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--accent-light); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* Focus */
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    /* Editor */
+    .editor-area { background: var(--bg-input); border: 2px solid var(--border); border-radius: var(--radius-md); }
+    .editor-area:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-light); }
+
+    /* Admin Actions */
+    .admin-actions { opacity: 0; transition: opacity 0.25s ease; }
+    .group:hover .admin-actions { opacity: 1; }
+
+    /* Logo Glow */
+    .logo-glow { box-shadow: 0 0 25px var(--accent-glow), var(--shadow-md); transition: all 0.3s ease; }
+    .logo-glow:hover { box-shadow: 0 0 35px var(--accent-glow), var(--shadow-lg); transform: scale(1.05); }
+
+    /* Gradient Text */
+    .gradient-text {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Latest Post Items in Sidebar */
+    .latest-post-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .latest-post-item:hover .text-primary {
+      color: var(--accent);
+    }
+
+    /* All Titles Modal */
+    .all-titles-filter {
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .all-titles-filter:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .all-titles-filter.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    .title-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      margin-bottom: 8px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .title-item:hover {
+      background: var(--accent-light);
+      transform: translateX(4px);
+    }
+
+    .title-item .title-text {
+      font-weight: 500;
+      color: var(--text-primary);
+      flex: 1;
+      margin-right: 12px;
+    }
+
+    .title-item .title-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .title-item .title-category {
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: white;
+    }
+
+    .title-item .title-draft {
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      background: var(--warning);
+      color: white;
+    }
+  </style>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
+
+  <!-- Command Palette (Cmd+K) -->
+  <div id="command-palette" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div class="command-palette w-full max-w-xl mx-4 rounded-xl overflow-hidden">
+      <div class="p-4 border-b border-themed">
+        <input 
+          id="command-input"
+          type="text" 
+          placeholder="Type a command or search..." 
+          class="w-full bg-transparent text-lg text-primary outline-none placeholder:text-muted"
+          autocomplete="off"
+        />
+      </div>
+      <div id="command-results" class="max-h-80 overflow-y-auto p-2">
+        <!-- Command results populated dynamically -->
+      </div>
+      <div class="p-3 border-t border-themed bg-secondary text-sm text-muted flex items-center justify-between">
+        <span>Navigate with <kbd>↑</kbd> <kbd>↓</kbd> • Select with <kbd>Enter</kbd></span>
+        <span><kbd>Esc</kbd> to close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header - Dark Theme with Integrated Search -->
+  <header class="sticky top-0 z-40 dark-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <!-- Top Row: Logo & Actions -->
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo Section -->
+        <div class="flex items-center gap-5">
+          <div class="flex items-center gap-4">
+            <div class="header-logo-box w-14 h-14 rounded-2xl flex items-center justify-center">
+              <span class="font-display font-bold text-white text-2xl">G</span>
+            </div>
+            <div>
+              <h1 class="font-display font-bold header-logo tracking-tight">goinfo.info</h1>
+              <p class="header-subtitle hidden sm:block">Knowledge Journal</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-2">
+          <!-- All Posts Button -->
+          <button 
+            onclick="openAllTitles()"
+            class="header-btn hidden sm:flex"
+            title="View all posts"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+            </svg>
+          </button>
+          
+          <button 
+            onclick="toggleDarkMode()"
+            id="theme-toggle"
+            class="header-btn"
+            title="Toggle theme"
+          >
+            <svg id="theme-icon-light" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+            <svg id="theme-icon-dark" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+          </button>
+          
+          <button 
+            onclick="showStats()"
+            class="header-btn hidden sm:flex"
+            title="View statistics"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+            </svg>
+          </button>
+
+          <div class="w-px h-8 bg-white/20 mx-2 hidden sm:block"></div>
+
+          <!-- Login Button (shown when logged out) -->
+          <button 
+            id="login-btn"
+            onclick="openLoginModal()"
+            class="header-action-btn secondary flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+            </svg>
+            <span class="hidden sm:inline">Sign In</span>
+          </button>
+
+          <!-- New Entry Button (shown when logged in) -->
+          <button 
+            id="new-entry-btn"
+            onclick="openEditor()"
+            class="hidden items-center gap-2 header-action-btn primary"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            <span class="hidden sm:inline">New Entry</span>
+          </button>
+
+          <!-- Logout Button (shown when logged in) -->
+          <button 
+            id="logout-btn"
+            onclick="logout()"
+            class="hidden header-btn"
+            title="Sign Out"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Bottom Row: Search & Filters -->
+      <div class="pb-4 pt-2 border-t border-white/10">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <!-- Search Input -->
+          <div class="relative flex-1">
+            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <input 
+              id="search-input"
+              type="text" 
+              placeholder="Search entries..." 
+              class="w-full pl-12 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 transition-all text-sm"
+            />
+          </div>
+          
+          <!-- Sort & View Controls -->
+          <div class="flex gap-2">
+            <select id="sort-select" class="px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white text-sm focus:outline-none focus:border-sky-400 cursor-pointer">
+              <option value="newest" class="bg-slate-800">Newest First</option>
+              <option value="oldest" class="bg-slate-800">Oldest First</option>
+              <option value="updated" class="bg-slate-800">Recently Updated</option>
+              <option value="wordcount" class="bg-slate-800">Word Count</option>
+            </select>
+            <button 
+              onclick="toggleView()"
+              id="view-toggle"
+              class="px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-slate-300 hover:text-white hover:bg-white/20 transition-all"
+              title="Toggle view"
+            >
+              <svg id="view-grid" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+              </svg>
+              <svg id="view-list" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap gap-2 mt-3" id="filter-pills">
+          <button 
+            data-filter="all"
+            class="header-filter-pill active"
+            onclick="setFilter('all')"
+          >All</button>
+          <button 
+            data-filter="published"
+            class="header-filter-pill"
+            onclick="setFilter('published')"
+          >Published</button>
+          <button 
+            data-filter="drafts"
+            class="header-filter-pill"
+            onclick="setFilter('drafts')"
+          >Drafts</button>
+          <button 
+            data-filter="pinned"
+            class="header-filter-pill"
+            onclick="setFilter('pinned')"
+          >📌 Pinned</button>
+          <button 
+            data-filter="bookmarked"
+            class="header-filter-pill"
+            onclick="setFilter('bookmarked')"
+          >⭐ Bookmarked</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col lg:flex-row gap-8">
+      
+      <!-- Sidebar -->
+      <aside class="lg:w-72 flex-shrink-0 space-y-6">
+        
+        <!-- Latest Posts - Visible to Everyone -->
+        <div class="card rounded-xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-semibold text-primary">Latest Posts</h3>
+            <button onclick="openAllTitles()" class="text-xs text-sky-500 hover:text-sky-600 font-medium">View All</button>
+          </div>
+          <div id="latest-posts-list" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Categories - Visible to Everyone -->
+        <div class="card rounded-xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-semibold text-primary">Categories</h3>
+            <button onclick="openCategoryManager()" class="p-1.5 rounded-lg hover:bg-secondary transition-colors admin-only-btn" title="Manage Categories" style="display: none;">
+              <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+            </button>
+          </div>
+          <div id="category-list" class="space-y-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- ========== ADMIN ONLY SECTIONS ========== -->
+        
+        <!-- Dashboard Stats - Admin Only -->
+        <div class="card rounded-xl p-5 admin-only-section" style="display: none;">
+          <h3 class="font-display font-semibold text-primary mb-4">Dashboard</h3>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="text-center p-3 rounded-xl bg-secondary">
+              <div id="stat-total" class="font-display text-2xl font-bold text-primary stat-number">0</div>
+              <div class="text-xs text-muted">Total Posts</div>
+            </div>
+            <div class="text-center p-3 rounded-xl bg-secondary">
+              <div id="stat-words" class="font-display text-2xl font-bold text-primary stat-number">0</div>
+              <div class="text-xs text-muted">Words</div>
+            </div>
+            <div class="text-center p-3 rounded-xl bg-secondary">
+              <div id="stat-streak" class="font-display text-2xl font-bold text-blue-500 stat-number">0</div>
+              <div class="text-xs text-muted">Day Streak</div>
+            </div>
+            <div class="text-center p-3 rounded-xl bg-secondary">
+              <div id="stat-drafts" class="font-display text-2xl font-bold text-orange-500 stat-number">0</div>
+              <div class="text-xs text-muted">Drafts</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bookmarked - Admin Only -->
+        <div class="card rounded-xl p-5 admin-only-section" style="display: none;">
+          <h3 class="font-display font-semibold text-primary mb-4 flex items-center gap-2">
+            <svg class="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+            </svg>
+            Bookmarked
+          </h3>
+          <div id="bookmarked-list" class="space-y-2 text-sm">
+            <p class="text-muted">No bookmarks yet</p>
+          </div>
+        </div>
+
+        <!-- Quick Actions - Admin Only -->
+        <div class="card rounded-xl p-5 admin-only-section" style="display: none;">
+          <h3 class="font-display font-semibold text-primary mb-4">Quick Actions</h3>
+          <div class="space-y-2">
+            <button onclick="openCategoryManager()" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-secondary transition-colors text-left">
+              <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+              </svg>
+              <span class="text-sm text-secondary">Manage Categories</span>
+            </button>
+            <button onclick="exportData()" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-secondary transition-colors text-left">
+              <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+              </svg>
+              <span class="text-sm text-secondary">Export Data</span>
+            </button>
+            <button onclick="importData()" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-secondary transition-colors text-left">
+              <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+              <span class="text-sm text-secondary">Import Data</span>
+            </button>
+            <button onclick="showKeyboardShortcuts()" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-secondary transition-colors text-left">
+              <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+              </svg>
+              <span class="text-sm text-secondary">Keyboard Shortcuts</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Keyboard Shortcuts - Admin Only -->
+        <div class="card rounded-xl p-5 hidden sm:block admin-only-section" style="display: none;">
+          <h3 class="font-display font-semibold text-primary mb-4">Shortcuts</h3>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between"><span class="text-muted">Command palette</span><kbd>⌘K</kbd></div>
+            <div class="flex justify-between"><span class="text-muted">New entry</span><kbd>⌘N</kbd></div>
+            <div class="flex justify-between"><span class="text-muted">Toggle theme</span><kbd>⌘D</kbd></div>
+            <div class="flex justify-between"><span class="text-muted">Focus search</span><kbd>/</kbd></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="flex-1 min-w-0">
+
+        <!-- Posts Container -->
+        <div id="posts-container" class="space-y-4">
+          <!-- Posts rendered here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-16">
+          <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-secondary flex items-center justify-center">
+            <svg class="w-10 h-10 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold text-primary mb-2">No entries yet</h3>
+          <p class="text-secondary mb-6">Start documenting your ideas, insights, and discoveries</p>
+          <button onclick="openEditor()" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl mac-btn text-white font-medium transition-all">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Create your first entry
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        
+        <!-- Brand -->
+        <div class="md:col-span-1">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--gradient-primary);">
+              <span class="font-bold text-white text-lg">G</span>
+            </div>
+            <span class="font-bold text-xl text-white">goinfo.info</span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6">
+            Your personal knowledge journal for tracking tech trends, AI insights, and business strategies.
+          </p>
+          <!-- Social Media Icons -->
+          <div class="flex items-center gap-3">
+            <a href="https://www.linkedin.com/in/jimohammad" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/jimohammad" target="_blank" rel="noopener noreferrer" class="social-icon" title="Facebook">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+            <a href="https://twitter.com/jimohammad" target="_blank" rel="noopener noreferrer" class="social-icon" title="Twitter/X">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="https://www.youtube.com/@jimohammad" target="_blank" rel="noopener noreferrer" class="social-icon" title="YouTube">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="footer-link text-sm">Home</a></li>
+            <li><a href="#" class="footer-link text-sm">About Us</a></li>
+            <li><a href="#" class="footer-link text-sm">Categories</a></li>
+            <li><a href="#" class="footer-link text-sm">Archives</a></li>
+            <li><a href="#" class="footer-link text-sm">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div>
+          <h4 class="font-semibold text-white mb-4">Categories</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="footer-link text-sm">Artificial Intelligence</a></li>
+            <li><a href="#" class="footer-link text-sm">Mobile Development</a></li>
+            <li><a href="#" class="footer-link text-sm">Marketing</a></li>
+            <li><a href="#" class="footer-link text-sm">Business</a></li>
+            <li><a href="#" class="footer-link text-sm">Productivity</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h4 class="font-semibold text-white mb-4">Stay Updated</h4>
+          <p class="text-slate-400 text-sm mb-4">Subscribe to get the latest posts and insights.</p>
+          <div class="flex gap-2">
+            <input 
+              type="email" 
+              placeholder="Enter your email" 
+              class="flex-1 px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-slate-400 text-sm focus:outline-none focus:border-sky-400"
+            />
+            <button class="px-4 py-2.5 rounded-xl text-white font-medium text-sm" style="background: var(--gradient-primary);">
+              Subscribe
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 border-t border-white/10">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <p class="text-slate-400 text-sm">
+            © 2024 goinfo.info. All rights reserved.
+          </p>
+          <div class="flex items-center gap-6">
+            <a href="#" class="footer-link text-sm">Privacy Policy</a>
+            <a href="#" class="footer-link text-sm">Terms of Service</a>
+            <a href="#" class="footer-link text-sm">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Editor Modal -->
+  <div id="editor-modal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closeEditor()"></div>
+    <div id="editor-container" class="absolute inset-4 md:inset-8 lg:inset-16 bg-card rounded-xl overflow-hidden flex flex-col shadow-2xl">
+      <!-- Editor Header -->
+      <div class="flex items-center justify-between px-6 py-4 border-b border-themed">
+        <div class="flex items-center gap-4">
+          <button onclick="closeEditor()" class="p-2 rounded-lg hover:bg-secondary transition-colors">
+            <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+          <div id="editor-title-section">
+            <h2 class="font-display font-semibold text-primary" id="editor-mode-title">New Entry</h2>
+            <p class="text-xs text-muted" id="editor-mode-subtitle">Create a new post</p>
+          </div>
+          <div id="draft-indicator" class="hidden items-center gap-2 text-sm text-orange-500">
+            <div class="w-2 h-2 rounded-full bg-orange-500 draft-pulse"></div>
+            <span>Draft auto-saved</span>
+          </div>
+          <div id="edit-status-badge" class="hidden items-center gap-2 px-3 py-1 rounded-full bg-green-500/20 text-green-600 text-sm font-medium">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+            </svg>
+            <span>Editing Published</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="toggleFullscreen()" class="p-2 rounded-lg hover:bg-secondary transition-colors" title="Fullscreen">
+            <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+            </svg>
+          </button>
+          <button onclick="togglePreview()" id="preview-toggle" class="p-2 rounded-lg hover:bg-secondary transition-colors" title="Preview">
+            <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+            </svg>
+          </button>
+          <button onclick="saveDraft()" id="save-draft-btn" class="px-4 py-2 rounded-xl border border-themed text-secondary hover:bg-secondary transition-colors">
+            Save Draft
+          </button>
+          <button onclick="publishPost()" id="publish-btn" class="px-4 py-2 rounded-xl mac-btn text-white font-medium transition-all">
+            Publish
+          </button>
+        </div>
+      </div>
+
+      <!-- Editor Body -->
+      <div class="flex-1 flex overflow-hidden">
+        <!-- Writing Area -->
+        <div id="writing-area" class="flex-1 flex flex-col p-6 overflow-y-auto">
+          <input type="hidden" id="edit-id" value="" />
+          
+          <input 
+            id="post-title"
+            type="text" 
+            placeholder="Entry title..." 
+            class="w-full text-3xl font-display font-bold text-primary bg-transparent border-0 outline-none placeholder:text-muted mb-4"
+          />
+
+          <div class="flex flex-wrap gap-4 mb-6">
+            <div class="flex items-center gap-2">
+              <span class="text-sm text-muted">Category:</span>
+              <select id="post-category" class="px-3 py-1.5 rounded-lg bg-secondary text-sm text-primary border-0 outline-none">
+                <option value="AI">AI & Automation</option>
+                <option value="Mobile">Devices & Mobile</option>
+                <option value="Marketing">Marketing & Growth</option>
+                <option value="Business">Business & Strategy</option>
+                <option value="Productivity">Productivity</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm text-muted">Tags:</span>
+              <input 
+                id="post-tags"
+                type="text" 
+                placeholder="tag1, tag2, tag3" 
+                class="px-3 py-1.5 rounded-lg bg-secondary text-sm text-primary border-0 outline-none w-48"
+              />
+            </div>
+          </div>
+
+          <!-- Markdown Toolbar -->
+          <div class="flex items-center gap-1 mb-4 pb-4 border-b border-themed">
+            <button onclick="insertMarkdown('**', '**')" class="p-2 rounded hover:bg-secondary transition-colors" title="Bold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                <path d="M6 4h8a4 4 0 014 4 4 4 0 01-4 4H6zM6 12h9a4 4 0 014 4 4 4 0 01-4 4H6z"></path>
+              </svg>
+            </button>
+            <button onclick="insertMarkdown('*', '*')" class="p-2 rounded hover:bg-secondary transition-colors" title="Italic">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path d="M10 4h4m-2 0v16m4-16h-4m-4 16h4"></path>
+              </svg>
+            </button>
+            <button onclick="insertMarkdown('# ', '')" class="p-2 rounded hover:bg-secondary transition-colors" title="Heading">
+              <span class="font-bold text-sm">H</span>
+            </button>
+            <button onclick="insertMarkdown('> ', '')" class="p-2 rounded hover:bg-secondary transition-colors" title="Quote">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+              </svg>
+            </button>
+            <button onclick="insertMarkdown('`', '`')" class="p-2 rounded hover:bg-secondary transition-colors" title="Code">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+              </svg>
+            </button>
+            <button onclick="insertMarkdown('- ', '')" class="p-2 rounded hover:bg-secondary transition-colors" title="List">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+              </svg>
+            </button>
+            <button onclick="insertMarkdown('[', '](url)')" class="p-2 rounded hover:bg-secondary transition-colors" title="Link">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+              </svg>
+            </button>
+            <div class="flex-1"></div>
+            <span id="word-count" class="text-sm text-muted">0 words</span>
+          </div>
+
+          <textarea 
+            id="post-content"
+            placeholder="Start writing... (Supports Markdown)"
+            class="flex-1 w-full bg-transparent border-0 outline-none resize-none text-primary leading-relaxed font-body text-lg"
+            oninput="updateWordCount(); autoSaveDraft();"
+          ></textarea>
+        </div>
+
+        <!-- Preview Pane -->
+        <div id="preview-pane" class="hidden w-1/2 border-l border-themed p-6 overflow-y-auto bg-secondary">
+          <div class="prose prose-lg max-w-none">
+            <div id="preview-content" class="markdown-preview text-primary leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistics Modal -->
+  <div id="stats-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div class="bg-card rounded-xl w-full max-w-2xl mx-4 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-themed">
+        <h2 class="font-display text-xl font-bold text-primary">Statistics & Insights</h2>
+        <button onclick="closeStats()" class="p-2 rounded-lg hover:bg-secondary transition-colors">
+          <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="p-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div class="text-center p-4 rounded-xl bg-secondary">
+            <div id="modal-stat-total" class="font-display text-3xl font-bold text-primary">0</div>
+            <div class="text-sm text-muted">Total Entries</div>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-secondary">
+            <div id="modal-stat-words" class="font-display text-3xl font-bold text-primary">0</div>
+            <div class="text-sm text-muted">Total Words</div>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-secondary">
+            <div id="modal-stat-avg" class="font-display text-3xl font-bold text-primary">0</div>
+            <div class="text-sm text-muted">Avg Words/Post</div>
+          </div>
+          <div class="text-center p-4 rounded-xl bg-secondary">
+            <div id="modal-stat-streak" class="font-display text-3xl font-bold text-blue-500">0</div>
+            <div class="text-sm text-muted">Day Streak</div>
+          </div>
+        </div>
+
+        <h3 class="font-display font-semibold text-primary mb-4">Posts by Category</h3>
+        <div id="category-chart" class="space-y-3 mb-8">
+          <!-- Category bars rendered here -->
+        </div>
+
+        <h3 class="font-display font-semibold text-primary mb-4">Recent Activity</h3>
+        <div id="activity-calendar" class="grid grid-cols-7 gap-1">
+          <!-- Activity calendar rendered here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcuts-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div class="bg-card rounded-xl w-full max-w-md mx-4 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-themed">
+        <h2 class="font-display text-xl font-bold text-primary">Keyboard Shortcuts</h2>
+        <button onclick="closeKeyboardShortcuts()" class="p-2 rounded-lg hover:bg-secondary transition-colors">
+          <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex justify-between items-center"><span class="text-secondary">Open command palette</span><kbd>⌘/Ctrl + K</kbd></div>
+        <div class="flex justify-between items-center"><span class="text-secondary">Create new entry</span><kbd>⌘/Ctrl + N</kbd></div>
+        <div class="flex justify-between items-center"><span class="text-secondary">Toggle dark mode</span><kbd>⌘/Ctrl + D</kbd></div>
+        <div class="flex justify-between items-center"><span class="text-secondary">Focus search</span><kbd>/</kbd></div>
+        <div class="flex justify-between items-center"><span class="text-secondary">Save draft (in editor)</span><kbd>⌘/Ctrl + S</kbd></div>
+        <div class="flex justify-between items-center"><span class="text-secondary">Publish (in editor)</span><kbd>⌘/Ctrl + Enter</kbd></div>
+        <div class="flex justify-between items-center"><span class="text-secondary">Toggle preview</span><kbd>⌘/Ctrl + P</kbd></div>
+        <div class="flex justify-between items-center"><span class="text-secondary">Close modal</span><kbd>Esc</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Manager Modal -->
+  <div id="category-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div class="bg-card rounded-xl w-full max-w-lg mx-4 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-themed">
+        <h2 class="font-display text-xl font-bold text-primary">Manage Categories</h2>
+        <button onclick="closeCategoryManager()" class="p-2 rounded-lg hover:bg-secondary transition-colors">
+          <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="p-6">
+        <!-- Add New Category -->
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-secondary mb-2">Add New Category</label>
+          <div class="flex gap-2">
+            <input 
+              id="new-category-name"
+              type="text" 
+              placeholder="Category name"
+              class="flex-1 px-4 py-2 rounded-xl bg-secondary border-0 text-primary placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            />
+            <input 
+              id="new-category-color"
+              type="color" 
+              value="#6366f1"
+              class="w-12 h-10 rounded-lg cursor-pointer border-0"
+              title="Choose color"
+            />
+            <button onclick="addCategory()" class="px-4 py-2 rounded-xl mac-btn text-white font-medium transition-all">
+              Add
+            </button>
+          </div>
+        </div>
+        
+        <!-- Category List -->
+        <div class="space-y-2 max-h-80 overflow-y-auto">
+          <div id="category-manager-list">
+            <!-- Categories rendered here -->
+          </div>
+        </div>
+        
+        <!-- Info -->
+        <div class="mt-4 p-3 rounded-xl bg-secondary text-sm text-muted">
+          <p>💡 Categories with posts cannot be deleted. Rename them or reassign posts first.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Category Modal -->
+  <div id="edit-category-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div class="bg-card rounded-xl w-full max-w-sm mx-4 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-themed">
+        <h2 class="font-display text-lg font-bold text-primary">Edit Category</h2>
+        <button onclick="closeEditCategory()" class="p-2 rounded-lg hover:bg-secondary transition-colors">
+          <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="p-6">
+        <input type="hidden" id="edit-category-old-name" />
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-secondary mb-2">Category Name</label>
+          <input 
+            id="edit-category-name"
+            type="text" 
+            class="w-full px-4 py-2 rounded-xl bg-secondary border-0 text-primary focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+          />
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-secondary mb-2">Color</label>
+          <input 
+            id="edit-category-color"
+            type="color" 
+            class="w-full h-10 rounded-lg cursor-pointer border-0"
+          />
+        </div>
+        <div class="flex gap-3">
+          <button onclick="closeEditCategory()" class="flex-1 px-4 py-2 rounded-xl border border-themed text-secondary hover:bg-secondary transition-colors">
+            Cancel
+          </button>
+          <button onclick="saveEditCategory()" class="flex-1 px-4 py-2 rounded-xl mac-btn text-white font-medium transition-all">
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- All Titles Modal -->
+  <div id="all-titles-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div class="bg-card rounded-2xl w-full max-w-2xl mx-4 max-h-[80vh] overflow-hidden shadow-2xl flex flex-col" style="background: var(--bg-card);">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-themed">
+        <div>
+          <h2 class="font-display text-xl font-bold text-primary">All Posts</h2>
+          <p class="text-sm text-muted" id="all-titles-count">0 posts</p>
+        </div>
+        <button onclick="closeAllTitles()" class="p-2 rounded-lg hover:bg-secondary transition-colors">
+          <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Filter Tabs -->
+      <div class="flex items-center gap-2 px-6 py-3 border-b border-themed bg-secondary">
+        <button onclick="filterAllTitles('all')" class="all-titles-filter active px-3 py-1.5 rounded-lg text-xs font-medium transition-all" data-filter="all">All</button>
+        <button onclick="filterAllTitles('published')" class="all-titles-filter px-3 py-1.5 rounded-lg text-xs font-medium transition-all" data-filter="published">Published</button>
+        <button onclick="filterAllTitles('drafts')" class="all-titles-filter px-3 py-1.5 rounded-lg text-xs font-medium transition-all" data-filter="drafts">Drafts</button>
+        <div class="flex-1"></div>
+        <select id="all-titles-category-filter" onchange="filterAllTitles(document.querySelector('.all-titles-filter.active').dataset.filter)" class="px-3 py-1.5 rounded-lg text-xs border border-themed bg-primary text-primary">
+          <option value="">All Categories</option>
+        </select>
+      </div>
+      
+      <!-- Titles List -->
+      <div class="flex-1 overflow-y-auto p-4" id="all-titles-list">
+        <!-- Titles populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm">
+    <div class="bg-card rounded-xl w-full max-w-sm mx-4 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-themed">
+        <h2 class="font-display text-xl font-bold text-primary">Admin Login</h2>
+        <button onclick="closeLoginModal()" class="p-2 rounded-lg hover:bg-secondary transition-colors">
+          <svg class="w-5 h-5 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="p-6">
+        <p class="text-secondary text-sm mb-4">Enter your admin password to create and manage posts.</p>
+        <input 
+          id="login-password"
+          type="password" 
+          placeholder="Password"
+          class="w-full px-4 py-3 rounded-xl bg-secondary border-0 text-primary placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-blue-500/20 mb-4"
+          onkeypress="if(event.key === 'Enter') attemptLogin()"
+        />
+        <p id="login-error" class="text-orange-500 text-sm mb-4 hidden">Incorrect password. Please try again.</p>
+        <button onclick="attemptLogin()" class="w-full px-4 py-3 rounded-xl mac-btn text-white font-medium transition-all">
+          Login
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for import -->
+  <input type="file" id="import-file" accept=".json" class="hidden" onchange="handleImport(event)" />
+
+  <script>
+    // =====================
+    // State & Storage
+    // =====================
+    const STORAGE_KEY = 'goinfo_posts_v1';
+    const SETTINGS_KEY = 'goinfo_settings_v1';
+    const DRAFT_KEY = 'goinfo_draft_v1';
+    const CATEGORIES_KEY = 'goinfo_categories_v1';
+    const AUTH_KEY = 'goinfo_auth_v1';
+    
+    // ⚠️ CHANGE THIS PASSWORD before deploying!
+    const ADMIN_PASSWORD = 'goinfo2024';
+
+    let currentFilter = 'all';
+    let currentCategory = '';
+    let currentView = 'list';
+    let showPreview = false;
+    let autoSaveTimeout = null;
+    let editingPostIsPublished = false;
+    let isLoggedIn = false;
+
+    // Default categories
+    const DEFAULT_CATEGORIES = [
+      { name: 'AI', color: '#007AFF' },
+      { name: 'Mobile', color: '#34C759' },
+      { name: 'Marketing', color: '#FF2D55' },
+      { name: 'Business', color: '#FF9500' },
+      { name: 'Productivity', color: '#5856D6' },
+      { name: 'Other', color: '#8E8E93' }
+    ];
+
+    // =====================
+    // Data Management
+    // =====================
+    function loadPosts() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch { return []; }
+    }
+
+    function savePosts(posts) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+    }
+
+    function loadSettings() {
+      try {
+        return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || { darkMode: false };
+      } catch { return { darkMode: false }; }
+    }
+
+    function saveSettings(settings) {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    }
+
+    function loadDraft() {
+      try {
+        return JSON.parse(localStorage.getItem(DRAFT_KEY)) || null;
+      } catch { return null; }
+    }
+
+    function saveDraftToStorage(draft) {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    }
+
+    function clearDraftStorage() {
+      localStorage.removeItem(DRAFT_KEY);
+    }
+
+    function loadCategories() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CATEGORIES_KEY));
+        return saved && saved.length > 0 ? saved : DEFAULT_CATEGORIES;
+      } catch { return DEFAULT_CATEGORIES; }
+    }
+
+    function saveCategories(categories) {
+      localStorage.setItem(CATEGORIES_KEY, JSON.stringify(categories));
+    }
+
+    function getCategoryColor(categoryName) {
+      const categories = loadCategories();
+      const cat = categories.find(c => c.name === categoryName);
+      return cat ? cat.color : '#6b7280';
+    }
+
+    function getCategoryGradient(categoryName) {
+      const color = getCategoryColor(categoryName);
+      return `background: linear-gradient(135deg, ${color}, ${adjustColor(color, -20)})`;
+    }
+
+    function adjustColor(hex, amount) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      const r = Math.min(255, Math.max(0, (num >> 16) + amount));
+      const g = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + amount));
+      const b = Math.min(255, Math.max(0, (num & 0x0000FF) + amount));
+      return `#${(1 << 24 | r << 16 | g << 8 | b).toString(16).slice(1)}`;
+    }
+
+    function hexToRgba(hex, alpha) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    // =====================
+    // Seed Data
+    // =====================
+    function seedIfEmpty() {
+      if (loadPosts().length > 0) return;
+      
+      const today = new Date().toISOString().split('T')[0];
+      const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+      
+      const samples = [
+        {
+          id: Date.now(),
+          title: "The Rise of AI-Native Applications",
+          content: "Today's observation: We're seeing a fundamental shift in how applications are built. Rather than adding AI as a feature, new apps are being designed **AI-first** from the ground up.\n\n## Key Patterns\n\n- Conversational interfaces as primary UX\n- Continuous learning from user interactions\n- Proactive suggestions over reactive responses\n\n> The best AI features feel invisible – they just make the product work better.\n\n### Action Items\n\n1. Review our current product roadmap for AI integration opportunities\n2. Prototype a conversational onboarding flow\n3. Set up feedback loops for model improvement",
+          category: "AI",
+          tags: ["AI", "Product", "Strategy"],
+          date: today,
+          updatedAt: today,
+          isDraft: false,
+          isPinned: true,
+          isBookmarked: false,
+          reactions: { insight: 2, useful: 1 },
+          wordCount: 89
+        },
+        {
+          id: Date.now() + 1,
+          title: "Mobile-First is Table Stakes",
+          content: "Quick observation from analyzing competitor apps:\n\nMobile-first isn't just about responsive design anymore. It's about:\n\n- **Touch-first interactions** - Gestures, swipes, haptic feedback\n- **Offline capability** - PWAs and local-first architecture\n- **Context awareness** - Location, time, usage patterns\n\nThe desktop experience should be an *enhancement*, not the foundation.\n\n```\nPriority order:\n1. Mobile web\n2. Native mobile\n3. Desktop web\n4. Desktop app\n```",
+          category: "Mobile",
+          tags: ["Mobile", "UX", "Development"],
+          date: yesterday,
+          updatedAt: yesterday,
+          isDraft: false,
+          isPinned: false,
+          isBookmarked: true,
+          reactions: { insight: 1, useful: 3 },
+          wordCount: 72
+        },
+        {
+          id: Date.now() + 2,
+          title: "Content Distribution Strategy Notes",
+          content: "Brainstorming session notes on improving our content reach:\n\n## Current Channels\n- Blog (owned)\n- Newsletter (owned)\n- LinkedIn (rented)\n- Twitter/X (rented)\n\n## Opportunities\n1. YouTube Shorts / TikTok for quick tips\n2. Podcast guest appearances\n3. Community Slack/Discord presence\n\n**Key insight**: Own your audience. Rented platforms can change algorithms overnight.",
+          category: "Marketing",
+          tags: ["Marketing", "Content", "Strategy"],
+          date: yesterday,
+          updatedAt: yesterday,
+          isDraft: true,
+          isPinned: false,
+          isBookmarked: false,
+          reactions: {},
+          wordCount: 68
+        }
+      ];
+      
+      savePosts(samples);
+    }
+
+    // =====================
+    // Rendering
+    // =====================
+    function renderPosts() {
+      const container = document.getElementById('posts-container');
+      const emptyState = document.getElementById('empty-state');
+      const searchQuery = document.getElementById('search-input').value.toLowerCase();
+      const sortBy = document.getElementById('sort-select').value;
+      
+      let posts = loadPosts();
+      
+      // Apply filters
+      posts = posts.filter(post => {
+        if (currentFilter === 'drafts' && !post.isDraft) return false;
+        if (currentFilter === 'published' && post.isDraft) return false;
+        if (currentFilter === 'pinned' && !post.isPinned) return false;
+        if (currentFilter === 'bookmarked' && !post.isBookmarked) return false;
+        if (currentCategory && post.category !== currentCategory) return false;
+        if (searchQuery) {
+          const searchText = `${post.title} ${post.content} ${(post.tags || []).join(' ')}`.toLowerCase();
+          if (!searchText.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+      
+      // Sort
+      posts.sort((a, b) => {
+        switch (sortBy) {
+          case 'oldest': return new Date(a.date) - new Date(b.date);
+          case 'updated': return new Date(b.updatedAt || b.date) - new Date(a.updatedAt || a.date);
+          case 'wordcount': return (b.wordCount || 0) - (a.wordCount || 0);
+          default: return new Date(b.date) - new Date(a.date);
+        }
+      });
+      
+      // Pinned posts first
+      posts.sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
+      
+      if (posts.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      
+      emptyState.classList.add('hidden');
+      container.innerHTML = posts.map(post => renderPostCard(post)).join('');
+      
+      updateStats();
+      renderCategories();
+      renderBookmarks();
+      renderLatestPosts(); // Refresh recent posts in sidebar
+    }
+
+    function renderPostCard(post) {
+      const readTime = Math.max(1, Math.ceil((post.wordCount || 0) / 200));
+      const formattedDate = new Date(post.date).toLocaleDateString('en-US', { 
+        month: 'short', day: 'numeric', year: 'numeric' 
+      });
+      
+      const categoryColor = getCategoryColor(post.category);
+      
+      const contentPreview = post.content
+        .replace(/[#*`>\[\]()-]/g, '')
+        .substring(0, 200)
+        .trim() + (post.content.length > 200 ? '...' : '');
+
+      return `
+        <article class="card rounded-xl p-6 group" data-id="${post.id}">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-3 mb-2 flex-wrap">
+                ${post.isPinned ? '<span class="pinned-badge text-white text-xs font-medium px-2 py-0.5 rounded-full">📌 Pinned</span>' : ''}
+                ${post.isDraft ? '<span class="bg-orange-500/10 text-orange-500 text-xs font-medium px-2 py-0.5 rounded-full">Draft</span>' : ''}
+                <span class="text-xs text-muted">${formattedDate}</span>
+                <span class="text-xs text-muted">•</span>
+                <span class="text-xs text-muted">${readTime} min read</span>
+                <span class="text-xs text-muted">•</span>
+                <span class="text-xs text-muted">${post.wordCount || 0} words</span>
+              </div>
+              <h3 class="font-display text-xl font-semibold text-primary mb-2 group-hover:text-blue-500 transition-colors cursor-pointer" onclick="openPostDetail(${post.id})">
+                ${post.title || 'Untitled'}
+              </h3>
+              <p class="text-secondary text-sm leading-relaxed line-clamp-2">${contentPreview}</p>
+            </div>
+            
+            <!-- Actions -->
+            <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity admin-actions" style="display: ${isLoggedIn ? 'flex' : 'none'}">
+              <button onclick="toggleBookmark(${post.id})" class="p-2 rounded-lg hover:bg-secondary transition-colors" title="${post.isBookmarked ? 'Remove bookmark' : 'Bookmark'}">
+                <svg class="w-4 h-4 ${post.isBookmarked ? 'text-blue-500 fill-blue-500' : 'text-muted'}" fill="${post.isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                </svg>
+              </button>
+              <button onclick="togglePin(${post.id})" class="p-2 rounded-lg hover:bg-secondary transition-colors" title="${post.isPinned ? 'Unpin' : 'Pin'}">
+                <svg class="w-4 h-4 ${post.isPinned ? 'text-blue-500' : 'text-muted'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+                </svg>
+              </button>
+              <button onclick="editPost(${post.id})" class="p-2 rounded-lg hover:bg-secondary transition-colors" title="Edit">
+                <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+              </button>
+              <button onclick="deletePost(${post.id})" class="p-2 rounded-lg hover:bg-secondary transition-colors" title="Delete">
+                <svg class="w-4 h-4 text-muted hover:text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-full text-xs font-medium text-white" style="${getCategoryGradient(post.category)}">
+                ${post.category || 'Uncategorized'}
+              </span>
+              ${(post.tags || []).slice(0, 3).map(tag => `
+                <span class="px-2 py-1 rounded-lg bg-secondary text-xs text-muted">#${tag}</span>
+              `).join('')}
+            </div>
+            
+            <!-- Reactions -->
+            <div class="flex items-center gap-2">
+              <button onclick="addReaction(${post.id}, 'insight')" class="reaction-btn flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-secondary transition-colors ${post.reactions?.insight ? 'active bg-secondary' : ''}">
+                <span>💡</span>
+                <span class="text-xs text-muted">${post.reactions?.insight || 0}</span>
+              </button>
+              <button onclick="addReaction(${post.id}, 'useful')" class="reaction-btn flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-secondary transition-colors ${post.reactions?.useful ? 'active bg-secondary' : ''}">
+                <span>✅</span>
+                <span class="text-xs text-muted">${post.reactions?.useful || 0}</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCategories() {
+      const posts = loadPosts();
+      const categories = loadCategories();
+      const categoryCounts = {};
+      
+      posts.forEach(p => {
+        const cat = p.category || 'Other';
+        categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
+      });
+      
+      const container = document.getElementById('category-list');
+      
+      // Show all categories, even those without posts
+      container.innerHTML = categories.map(cat => {
+        const count = categoryCounts[cat.name] || 0;
+        return `
+          <button 
+            onclick="filterByCategory('${cat.name}')"
+            class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-secondary transition-colors ${currentCategory === cat.name ? 'bg-secondary' : ''}"
+          >
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white" style="background: ${cat.color}">
+                <span class="text-xs font-bold">${cat.name.charAt(0)}</span>
+              </div>
+              <span class="text-sm text-primary">${cat.name}</span>
+            </div>
+            <span class="text-xs text-muted bg-secondary px-2 py-0.5 rounded-full">${count}</span>
+          </button>
+        `;
+      }).join('');
+      
+      // Update the category dropdown in editor
+      updateCategoryDropdown();
+    }
+
+    function renderBookmarks() {
+      const posts = loadPosts().filter(p => p.isBookmarked);
+      const container = document.getElementById('bookmarked-list');
+      
+      if (posts.length === 0) {
+        container.innerHTML = '<p class="text-muted">No bookmarks yet</p>';
+        return;
+      }
+      
+      container.innerHTML = posts.slice(0, 5).map(post => `
+        <button onclick="openPostDetail(${post.id})" class="w-full text-left p-2 rounded-lg hover:bg-secondary transition-colors">
+          <div class="font-medium text-primary truncate">${post.title}</div>
+          <div class="text-xs text-muted">${new Date(post.date).toLocaleDateString()}</div>
+        </button>
+      `).join('');
+    }
+
+    function updateStats() {
+      const posts = loadPosts();
+      const published = posts.filter(p => !p.isDraft);
+      const drafts = posts.filter(p => p.isDraft);
+      const totalWords = posts.reduce((sum, p) => sum + (p.wordCount || 0), 0);
+      
+      // Calculate streak
+      const dates = [...new Set(published.map(p => p.date))].sort().reverse();
+      let streak = 0;
+      const today = new Date().toISOString().split('T')[0];
+      let checkDate = new Date(today);
+      
+      for (let i = 0; i < 365; i++) {
+        const dateStr = checkDate.toISOString().split('T')[0];
+        if (dates.includes(dateStr)) {
+          streak++;
+          checkDate.setDate(checkDate.getDate() - 1);
+        } else if (i === 0) {
+          // Today doesn't count if no post yet
+          checkDate.setDate(checkDate.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      
+      document.getElementById('stat-total').textContent = published.length;
+      document.getElementById('stat-words').textContent = totalWords > 1000 ? `${(totalWords/1000).toFixed(1)}k` : totalWords;
+      document.getElementById('stat-streak').textContent = streak;
+      document.getElementById('stat-drafts').textContent = drafts.length;
+    }
+
+    // =====================
+    // Filtering
+    // =====================
+    function setFilter(filter) {
+      currentFilter = filter;
+      
+      document.querySelectorAll('#filter-pills button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      
+      const activeBtn = document.querySelector(`[data-filter="${filter}"]`);
+      if (activeBtn) {
+        activeBtn.classList.add('active');
+      }
+      
+      renderPosts();
+    }
+
+    function filterByCategory(category) {
+      currentCategory = currentCategory === category ? '' : category;
+      renderPosts();
+    }
+
+    // =====================
+    // Editor
+    // =====================
+    function openEditor(postId = null) {
+      // Require login to edit
+      if (!isLoggedIn) {
+        openLoginModal();
+        return;
+      }
+      
+      const modal = document.getElementById('editor-modal');
+      modal.classList.remove('hidden');
+      
+      // Reset editor state
+      editingPostIsPublished = false;
+      document.getElementById('edit-status-badge').classList.add('hidden');
+      document.getElementById('edit-status-badge').classList.remove('flex');
+      document.getElementById('editor-mode-title').textContent = 'New Entry';
+      document.getElementById('editor-mode-subtitle').textContent = 'Create a new post';
+      document.getElementById('save-draft-btn').textContent = 'Save Draft';
+      document.getElementById('publish-btn').textContent = 'Publish';
+      
+      // Update category dropdown
+      updateCategoryDropdown();
+      
+      if (postId) {
+        const post = loadPosts().find(p => p.id === postId);
+        if (post) {
+          document.getElementById('edit-id').value = post.id;
+          document.getElementById('post-title').value = post.title || '';
+          document.getElementById('post-content').value = post.content || '';
+          document.getElementById('post-category').value = post.category || 'Other';
+          document.getElementById('post-tags').value = (post.tags || []).join(', ');
+          
+          // Check if editing a published post
+          if (!post.isDraft) {
+            editingPostIsPublished = true;
+            document.getElementById('edit-status-badge').classList.remove('hidden');
+            document.getElementById('edit-status-badge').classList.add('flex');
+            document.getElementById('editor-mode-title').textContent = 'Edit Entry';
+            document.getElementById('editor-mode-subtitle').textContent = `Editing: ${post.title}`;
+            document.getElementById('save-draft-btn').textContent = 'Revert to Draft';
+            document.getElementById('publish-btn').textContent = 'Update';
+          } else {
+            document.getElementById('editor-mode-title').textContent = 'Edit Draft';
+            document.getElementById('editor-mode-subtitle').textContent = `Editing: ${post.title}`;
+          }
+        }
+      } else {
+        // Check for saved draft
+        const draft = loadDraft();
+        if (draft) {
+          document.getElementById('edit-id').value = '';
+          document.getElementById('post-title').value = draft.title || '';
+          document.getElementById('post-content').value = draft.content || '';
+          document.getElementById('post-category').value = draft.category || 'AI';
+          document.getElementById('post-tags').value = draft.tags || '';
+          showToast('Draft restored', 'info');
+        } else {
+          document.getElementById('edit-id').value = '';
+          document.getElementById('post-title').value = '';
+          document.getElementById('post-content').value = '';
+          document.getElementById('post-category').value = 'AI';
+          document.getElementById('post-tags').value = '';
+        }
+      }
+      
+      updateWordCount();
+      document.getElementById('post-title').focus();
+    }
+
+    function updateCategoryDropdown() {
+      const categories = loadCategories();
+      const dropdown = document.getElementById('post-category');
+      const currentValue = dropdown.value;
+      
+      dropdown.innerHTML = categories.map(cat => 
+        `<option value="${cat.name}">${cat.name}</option>`
+      ).join('');
+      
+      // Restore previous selection if it exists
+      if (currentValue && categories.find(c => c.name === currentValue)) {
+        dropdown.value = currentValue;
+      }
+    }
+
+    function closeEditor() {
+      document.getElementById('editor-modal').classList.add('hidden');
+      showPreview = false;
+      document.getElementById('preview-pane').classList.add('hidden');
+      document.getElementById('writing-area').classList.remove('w-1/2');
+    }
+
+    function editPost(id) {
+      openEditor(id);
+    }
+
+    function saveDraft() {
+      const editId = document.getElementById('edit-id').value;
+      const title = document.getElementById('post-title').value.trim() || 'Untitled Draft';
+      const content = document.getElementById('post-content').value;
+      const category = document.getElementById('post-category').value;
+      const tags = document.getElementById('post-tags').value.split(',').map(t => t.trim()).filter(Boolean);
+      const wordCount = content.split(/\s+/).filter(Boolean).length;
+      const today = new Date().toISOString().split('T')[0];
+      
+      const posts = loadPosts();
+      
+      if (editId) {
+        const idx = posts.findIndex(p => p.id === parseInt(editId));
+        if (idx !== -1) {
+          const wasPublished = !posts[idx].isDraft;
+          posts[idx] = { ...posts[idx], title, content, category, tags, wordCount, updatedAt: today, isDraft: true };
+          
+          if (wasPublished) {
+            showToast('Reverted to draft!', 'success');
+          } else {
+            showToast('Draft saved!', 'success');
+          }
+        }
+      } else {
+        posts.push({
+          id: Date.now(),
+          title,
+          content,
+          category,
+          tags,
+          date: today,
+          updatedAt: today,
+          isDraft: true,
+          isPinned: false,
+          isBookmarked: false,
+          reactions: {},
+          wordCount
+        });
+        showToast('Draft saved!', 'success');
+      }
+      
+      savePosts(posts);
+      clearDraftStorage();
+      renderPosts();
+      closeEditor();
+    }
+
+    function publishPost() {
+      const editId = document.getElementById('edit-id').value;
+      const title = document.getElementById('post-title').value.trim();
+      const content = document.getElementById('post-content').value.trim();
+      const category = document.getElementById('post-category').value;
+      const tags = document.getElementById('post-tags').value.split(',').map(t => t.trim()).filter(Boolean);
+      
+      if (!title || !content) {
+        showToast('Please add a title and content', 'error');
+        return;
+      }
+      
+      const wordCount = content.split(/\s+/).filter(Boolean).length;
+      const today = new Date().toISOString().split('T')[0];
+      const posts = loadPosts();
+      
+      let isUpdate = false;
+      
+      if (editId) {
+        const idx = posts.findIndex(p => p.id === parseInt(editId));
+        if (idx !== -1) {
+          isUpdate = !posts[idx].isDraft;
+          posts[idx] = { ...posts[idx], title, content, category, tags, wordCount, isDraft: false, updatedAt: today };
+        }
+      } else {
+        posts.push({
+          id: Date.now(),
+          title,
+          content,
+          category,
+          tags,
+          date: today,
+          updatedAt: today,
+          isDraft: false,
+          isPinned: false,
+          isBookmarked: false,
+          reactions: {},
+          wordCount
+        });
+      }
+      
+      savePosts(posts);
+      clearDraftStorage();
+      renderPosts();
+      closeEditor();
+      showToast(isUpdate ? 'Post updated!' : 'Published successfully!', 'success');
+    }
+
+    function autoSaveDraft() {
+      clearTimeout(autoSaveTimeout);
+      autoSaveTimeout = setTimeout(() => {
+        const title = document.getElementById('post-title').value;
+        const content = document.getElementById('post-content').value;
+        const category = document.getElementById('post-category').value;
+        const tags = document.getElementById('post-tags').value;
+        
+        if (title || content) {
+          saveDraftToStorage({ title, content, category, tags });
+          document.getElementById('draft-indicator').classList.remove('hidden');
+          document.getElementById('draft-indicator').classList.add('flex');
+          setTimeout(() => {
+            document.getElementById('draft-indicator').classList.add('hidden');
+            document.getElementById('draft-indicator').classList.remove('flex');
+          }, 2000);
+        }
+      }, 2000);
+    }
+
+    function updateWordCount() {
+      const content = document.getElementById('post-content').value;
+      const words = content.split(/\s+/).filter(Boolean).length;
+      document.getElementById('word-count').textContent = `${words} words`;
+      
+      if (showPreview) {
+        updatePreview();
+      }
+    }
+
+    function insertMarkdown(before, after) {
+      const textarea = document.getElementById('post-content');
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const text = textarea.value;
+      const selectedText = text.substring(start, end);
+      
+      textarea.value = text.substring(0, start) + before + selectedText + after + text.substring(end);
+      textarea.focus();
+      textarea.setSelectionRange(start + before.length, end + before.length);
+      updateWordCount();
+    }
+
+    function togglePreview() {
+      showPreview = !showPreview;
+      const previewPane = document.getElementById('preview-pane');
+      const writingArea = document.getElementById('writing-area');
+      
+      if (showPreview) {
+        previewPane.classList.remove('hidden');
+        writingArea.classList.add('w-1/2');
+        updatePreview();
+      } else {
+        previewPane.classList.add('hidden');
+        writingArea.classList.remove('w-1/2');
+      }
+    }
+
+    function updatePreview() {
+      const content = document.getElementById('post-content').value;
+      document.getElementById('preview-content').innerHTML = parseMarkdown(content);
+    }
+
+    function parseMarkdown(text) {
+      return text
+        .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+        .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+        .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
+        .replace(/^> (.*$)/gim, '<blockquote>$1</blockquote>')
+        .replace(/^- (.*$)/gim, '<li>$1</li>')
+        .replace(/^\d+\. (.*$)/gim, '<li>$1</li>')
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function toggleFullscreen() {
+      const container = document.getElementById('editor-container');
+      container.classList.toggle('fullscreen-editor');
+      container.classList.toggle('inset-4');
+      container.classList.toggle('md:inset-8');
+      container.classList.toggle('lg:inset-16');
+    }
+
+    // =====================
+    // Post Actions
+    // =====================
+    function deletePost(id) {
+      if (!isLoggedIn) { openLoginModal(); return; }
+      
+      const posts = loadPosts();
+      const post = posts.find(p => p.id === id);
+      const newPosts = posts.filter(p => p.id !== id);
+      savePosts(newPosts);
+      renderPosts();
+      
+      // Undo toast
+      showToast('Post deleted', 'info', () => {
+        const currentPosts = loadPosts();
+        currentPosts.push(post);
+        savePosts(currentPosts);
+        renderPosts();
+        showToast('Post restored', 'success');
+      });
+    }
+
+    function toggleBookmark(id) {
+      if (!isLoggedIn) { openLoginModal(); return; }
+      
+      const posts = loadPosts();
+      const idx = posts.findIndex(p => p.id === id);
+      if (idx !== -1) {
+        posts[idx].isBookmarked = !posts[idx].isBookmarked;
+        savePosts(posts);
+        renderPosts();
+        showToast(posts[idx].isBookmarked ? 'Bookmarked!' : 'Bookmark removed', 'success');
+      }
+    }
+
+    function togglePin(id) {
+      if (!isLoggedIn) { openLoginModal(); return; }
+      
+      const posts = loadPosts();
+      const idx = posts.findIndex(p => p.id === id);
+      if (idx !== -1) {
+        posts[idx].isPinned = !posts[idx].isPinned;
+        savePosts(posts);
+        renderPosts();
+        showToast(posts[idx].isPinned ? 'Pinned!' : 'Unpinned', 'success');
+      }
+    }
+
+    function addReaction(id, type) {
+      const posts = loadPosts();
+      const idx = posts.findIndex(p => p.id === id);
+      if (idx !== -1) {
+        posts[idx].reactions = posts[idx].reactions || {};
+        posts[idx].reactions[type] = (posts[idx].reactions[type] || 0) + 1;
+        savePosts(posts);
+        renderPosts();
+      }
+    }
+
+    function openPostDetail(id) {
+      editPost(id);
+    }
+
+    // =====================
+    // Theme
+    // =====================
+    function toggleDarkMode() {
+      const settings = loadSettings();
+      settings.darkMode = !settings.darkMode;
+      saveSettings(settings);
+      applyTheme(settings.darkMode);
+    }
+
+    function applyTheme(dark) {
+      if (dark) {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-icon-light').classList.add('hidden');
+        document.getElementById('theme-icon-dark').classList.remove('hidden');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.getElementById('theme-icon-light').classList.remove('hidden');
+        document.getElementById('theme-icon-dark').classList.add('hidden');
+      }
+    }
+
+    // =====================
+    // Command Palette
+    // =====================
+    function openCommandPalette() {
+      document.getElementById('command-palette').classList.remove('hidden');
+      document.getElementById('command-palette').classList.add('flex');
+      document.getElementById('command-input').value = '';
+      document.getElementById('command-input').focus();
+      updateCommandResults('');
+    }
+
+    function closeCommandPalette() {
+      document.getElementById('command-palette').classList.add('hidden');
+      document.getElementById('command-palette').classList.remove('flex');
+    }
+
+    function updateCommandResults(query) {
+      const container = document.getElementById('command-results');
+      const posts = loadPosts();
+      
+      const commands = [
+        { icon: '➕', label: 'New Entry', action: 'openEditor()' },
+        { icon: '🌙', label: 'Toggle Dark Mode', action: 'toggleDarkMode()' },
+        { icon: '📊', label: 'View Statistics', action: 'showStats()' },
+        { icon: '🏷️', label: 'Manage Categories', action: 'openCategoryManager()' },
+        { icon: '📤', label: 'Export Data', action: 'exportData()' },
+        { icon: '📥', label: 'Import Data', action: 'importData()' },
+        { icon: '⌨️', label: 'Keyboard Shortcuts', action: 'showKeyboardShortcuts()' },
+      ];
+      
+      const filteredPosts = query 
+        ? posts.filter(p => p.title.toLowerCase().includes(query.toLowerCase())).slice(0, 5)
+        : [];
+      
+      const filteredCommands = query
+        ? commands.filter(c => c.label.toLowerCase().includes(query.toLowerCase()))
+        : commands;
+      
+      let html = '';
+      
+      if (filteredCommands.length) {
+        html += '<div class="px-3 py-2 text-xs text-muted font-medium">Commands</div>';
+        html += filteredCommands.map(cmd => `
+          <button onclick="${cmd.action}; closeCommandPalette();" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-secondary transition-colors text-left">
+            <span>${cmd.icon}</span>
+            <span class="text-primary">${cmd.label}</span>
+          </button>
+        `).join('');
+      }
+      
+      if (filteredPosts.length) {
+        html += '<div class="px-3 py-2 text-xs text-muted font-medium border-t border-themed mt-2">Posts</div>';
+        html += filteredPosts.map(post => `
+          <button onclick="editPost(${post.id}); closeCommandPalette();" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-secondary transition-colors text-left">
+            <span>📝</span>
+            <span class="text-primary truncate">${post.title}</span>
+            <span class="text-xs text-muted ml-auto">${post.category}</span>
+          </button>
+        `).join('');
+      }
+      
+      if (!html) {
+        html = '<div class="px-3 py-8 text-center text-muted">No results found</div>';
+      }
+      
+      container.innerHTML = html;
+    }
+
+    // =====================
+    // Statistics
+    // =====================
+    function showStats() {
+      const modal = document.getElementById('stats-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      
+      const posts = loadPosts();
+      const published = posts.filter(p => !p.isDraft);
+      const totalWords = posts.reduce((sum, p) => sum + (p.wordCount || 0), 0);
+      const avgWords = published.length ? Math.round(totalWords / published.length) : 0;
+      
+      // Calculate streak
+      const dates = [...new Set(published.map(p => p.date))].sort().reverse();
+      let streak = 0;
+      let checkDate = new Date();
+      
+      for (let i = 0; i < 365; i++) {
+        const dateStr = checkDate.toISOString().split('T')[0];
+        if (dates.includes(dateStr)) {
+          streak++;
+          checkDate.setDate(checkDate.getDate() - 1);
+        } else if (i === 0) {
+          checkDate.setDate(checkDate.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      
+      document.getElementById('modal-stat-total').textContent = published.length;
+      document.getElementById('modal-stat-words').textContent = totalWords.toLocaleString();
+      document.getElementById('modal-stat-avg').textContent = avgWords;
+      document.getElementById('modal-stat-streak').textContent = streak;
+      
+      // Category chart
+      const categories = {};
+      posts.forEach(p => {
+        const cat = p.category || 'Other';
+        categories[cat] = (categories[cat] || 0) + 1;
+      });
+      
+      const maxCount = Math.max(...Object.values(categories), 1);
+      
+      document.getElementById('category-chart').innerHTML = Object.entries(categories).map(([cat, count]) => {
+        const color = getCategoryColor(cat);
+        return `
+          <div class="flex items-center gap-3">
+            <span class="w-24 text-sm text-secondary">${cat}</span>
+            <div class="flex-1 bg-secondary rounded-full h-6 overflow-hidden">
+              <div class="h-full rounded-full flex items-center justify-end pr-2" style="width: ${(count/maxCount)*100}%; background: ${color}">
+                <span class="text-xs text-white font-medium">${count}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      // Activity calendar (last 28 days)
+      const calendar = document.getElementById('activity-calendar');
+      const today = new Date();
+      let calendarHtml = '';
+      
+      for (let i = 27; i >= 0; i--) {
+        const date = new Date(today);
+        date.setDate(date.getDate() - i);
+        const dateStr = date.toISOString().split('T')[0];
+        const hasPost = dates.includes(dateStr);
+        
+        calendarHtml += `
+          <div class="calendar-day w-8 h-8 rounded flex items-center justify-center text-xs ${hasPost ? 'has-posts' : 'bg-secondary text-muted'}" title="${dateStr}">
+            ${date.getDate()}
+          </div>
+        `;
+      }
+      
+      calendar.innerHTML = calendarHtml;
+    }
+
+    function closeStats() {
+      document.getElementById('stats-modal').classList.add('hidden');
+      document.getElementById('stats-modal').classList.remove('flex');
+    }
+
+    // =====================
+    // Category Management
+    // =====================
+    function openCategoryManager() {
+      if (!isLoggedIn) { openLoginModal(); return; }
+      
+      document.getElementById('category-modal').classList.remove('hidden');
+      document.getElementById('category-modal').classList.add('flex');
+      renderCategoryManagerList();
+    }
+
+    function closeCategoryManager() {
+      document.getElementById('category-modal').classList.add('hidden');
+      document.getElementById('category-modal').classList.remove('flex');
+      document.getElementById('new-category-name').value = '';
+    }
+
+    function renderCategoryManagerList() {
+      const categories = loadCategories();
+      const posts = loadPosts();
+      const container = document.getElementById('category-manager-list');
+      
+      container.innerHTML = categories.map(cat => {
+        const postCount = posts.filter(p => p.category === cat.name).length;
+        const canDelete = postCount === 0;
+        
+        return `
+          <div class="flex items-center justify-between px-4 py-3 rounded-xl bg-secondary group">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white" style="background: ${cat.color}">
+                <span class="text-xs font-bold">${cat.name.charAt(0)}</span>
+              </div>
+              <div>
+                <span class="font-medium text-primary">${cat.name}</span>
+                <span class="text-xs text-muted ml-2">${postCount} post${postCount !== 1 ? 's' : ''}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+              <button onclick="openEditCategory('${cat.name}', '${cat.color}')" class="p-2 rounded-lg hover:bg-card transition-colors" title="Edit">
+                <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                </svg>
+              </button>
+              <button onclick="deleteCategory('${cat.name}')" class="p-2 rounded-lg hover:bg-card transition-colors ${canDelete ? '' : 'opacity-30 cursor-not-allowed'}" title="${canDelete ? 'Delete' : 'Cannot delete - has posts'}" ${canDelete ? '' : 'disabled'}>
+                <svg class="w-4 h-4 text-muted hover:text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addCategory() {
+      const name = document.getElementById('new-category-name').value.trim();
+      const color = document.getElementById('new-category-color').value;
+      
+      if (!name) {
+        showToast('Please enter a category name', 'error');
+        return;
+      }
+      
+      const categories = loadCategories();
+      
+      // Check for duplicate
+      if (categories.find(c => c.name.toLowerCase() === name.toLowerCase())) {
+        showToast('Category already exists', 'error');
+        return;
+      }
+      
+      categories.push({ name, color });
+      saveCategories(categories);
+      
+      document.getElementById('new-category-name').value = '';
+      renderCategoryManagerList();
+      renderCategories();
+      showToast('Category added!', 'success');
+    }
+
+    function deleteCategory(name) {
+      const posts = loadPosts();
+      const postCount = posts.filter(p => p.category === name).length;
+      
+      if (postCount > 0) {
+        showToast('Cannot delete category with posts', 'error');
+        return;
+      }
+      
+      const categories = loadCategories().filter(c => c.name !== name);
+      saveCategories(categories);
+      
+      renderCategoryManagerList();
+      renderCategories();
+      showToast('Category deleted!', 'success');
+    }
+
+    function openEditCategory(name, color) {
+      document.getElementById('edit-category-old-name').value = name;
+      document.getElementById('edit-category-name').value = name;
+      document.getElementById('edit-category-color').value = color;
+      
+      document.getElementById('edit-category-modal').classList.remove('hidden');
+      document.getElementById('edit-category-modal').classList.add('flex');
+    }
+
+    function closeEditCategory() {
+      document.getElementById('edit-category-modal').classList.add('hidden');
+      document.getElementById('edit-category-modal').classList.remove('flex');
+    }
+
+    function saveEditCategory() {
+      const oldName = document.getElementById('edit-category-old-name').value;
+      const newName = document.getElementById('edit-category-name').value.trim();
+      const newColor = document.getElementById('edit-category-color').value;
+      
+      if (!newName) {
+        showToast('Please enter a category name', 'error');
+        return;
+      }
+      
+      const categories = loadCategories();
+      
+      // Check for duplicate (excluding current category)
+      if (newName !== oldName && categories.find(c => c.name.toLowerCase() === newName.toLowerCase())) {
+        showToast('Category name already exists', 'error');
+        return;
+      }
+      
+      // Update category
+      const idx = categories.findIndex(c => c.name === oldName);
+      if (idx !== -1) {
+        categories[idx] = { name: newName, color: newColor };
+        saveCategories(categories);
+        
+        // Update all posts with this category
+        if (oldName !== newName) {
+          const posts = loadPosts();
+          posts.forEach(p => {
+            if (p.category === oldName) {
+              p.category = newName;
+            }
+          });
+          savePosts(posts);
+        }
+        
+        closeEditCategory();
+        renderCategoryManagerList();
+        renderCategories();
+        renderPosts();
+        showToast('Category updated!', 'success');
+      }
+    }
+
+    // =====================
+    // Import/Export
+    // =====================
+    function exportData() {
+      const posts = loadPosts();
+      const settings = loadSettings();
+      const data = { posts, settings, exportedAt: new Date().toISOString() };
+      
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `goinfo-export-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      
+      showToast('Data exported!', 'success');
+    }
+
+    function importData() {
+      document.getElementById('import-file').click();
+    }
+
+    function handleImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (data.posts) {
+            const existingPosts = loadPosts();
+            const mergedPosts = [...existingPosts, ...data.posts.filter(p => !existingPosts.find(ep => ep.id === p.id))];
+            savePosts(mergedPosts);
+            renderPosts();
+            showToast(`Imported ${data.posts.length} posts!`, 'success');
+          }
+        } catch (err) {
+          showToast('Invalid file format', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // =====================
+    // Keyboard Shortcuts
+    // =====================
+    function showKeyboardShortcuts() {
+      document.getElementById('shortcuts-modal').classList.remove('hidden');
+      document.getElementById('shortcuts-modal').classList.add('flex');
+    }
+
+    function closeKeyboardShortcuts() {
+      document.getElementById('shortcuts-modal').classList.add('hidden');
+      document.getElementById('shortcuts-modal').classList.remove('flex');
+    }
+
+    // =====================
+    // Toast Notifications
+    // =====================
+    function showToast(message, type = 'info', undoCallback = null) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      // Mac system colors
+      const colors = {
+        success: 'bg-green-500', // #34C759
+        error: 'bg-red-500',     // #FF3B30
+        info: 'bg-blue-500'      // #007AFF
+      };
+      
+      toast.className = `toast flex items-center gap-3 px-4 py-3 rounded-lg ${colors[type]} text-white shadow-lg text-sm font-medium`;
+      toast.innerHTML = `
+        <span>${message}</span>
+        ${undoCallback ? '<button onclick="this.parentElement.undoCallback()" class="underline text-sm opacity-90 hover:opacity-100">Undo</button>' : ''}
+      `;
+      
+      if (undoCallback) {
+        toast.undoCallback = undoCallback;
+      }
+      
+      container.appendChild(toast);
+      
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // =====================
+    // View Toggle
+    // =====================
+    function toggleView() {
+      currentView = currentView === 'list' ? 'grid' : 'list';
+      document.getElementById('view-grid').classList.toggle('hidden');
+      document.getElementById('view-list').classList.toggle('hidden');
+      
+      const container = document.getElementById('posts-container');
+      container.classList.toggle('grid');
+      container.classList.toggle('grid-cols-2');
+      container.classList.toggle('gap-4');
+    }
+
+    // =====================
+    // Reading Progress
+    // =====================
+    function updateReadingProgress() {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('reading-progress').style.width = scrolled + '%';
+    }
+
+    // =====================
+    // Event Listeners
+    // =====================
+    document.addEventListener('keydown', (e) => {
+      const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
+      const cmdKey = isMac ? e.metaKey : e.ctrlKey;
+      
+      // Command palette
+      if (cmdKey && e.key === 'k') {
+        e.preventDefault();
+        openCommandPalette();
+      }
+      
+      // New entry
+      if (cmdKey && e.key === 'n') {
+        e.preventDefault();
+        openEditor();
+      }
+      
+      // Toggle dark mode
+      if (cmdKey && e.key === 'd') {
+        e.preventDefault();
+        toggleDarkMode();
+      }
+      
+      // Focus search
+      if (e.key === '/' && !e.target.matches('input, textarea')) {
+        e.preventDefault();
+        document.getElementById('search-input').focus();
+      }
+      
+      // Close modals
+      if (e.key === 'Escape') {
+        closeCommandPalette();
+        closeEditor();
+        closeStats();
+        closeKeyboardShortcuts();
+        closeCategoryManager();
+        closeEditCategory();
+        closeLoginModal();
+        closeAllTitles();
+      }
+      
+      // Editor shortcuts
+      if (document.getElementById('editor-modal').classList.contains('hidden') === false) {
+        if (cmdKey && e.key === 's') {
+          e.preventDefault();
+          saveDraft();
+        }
+        if (cmdKey && e.key === 'Enter') {
+          e.preventDefault();
+          publishPost();
+        }
+        if (cmdKey && e.key === 'p') {
+          e.preventDefault();
+          togglePreview();
+        }
+      }
+    });
+
+    document.getElementById('search-input').addEventListener('input', () => renderPosts());
+    document.getElementById('sort-select').addEventListener('change', () => renderPosts());
+    document.getElementById('command-input').addEventListener('input', (e) => updateCommandResults(e.target.value));
+    window.addEventListener('scroll', updateReadingProgress);
+
+    // Click outside command palette
+    document.getElementById('command-palette').addEventListener('click', (e) => {
+      if (e.target === document.getElementById('command-palette')) {
+        closeCommandPalette();
+      }
+    });
+
+    // =====================
+    // Authentication
+    // =====================
+    function checkAuth() {
+      const authToken = localStorage.getItem(AUTH_KEY);
+      isLoggedIn = authToken === 'authenticated';
+      updateAuthUI();
+      return isLoggedIn;
+    }
+
+    function updateAuthUI() {
+      const loginBtn = document.getElementById('login-btn');
+      const logoutBtn = document.getElementById('logout-btn');
+      const newEntryBtn = document.getElementById('new-entry-btn');
+      
+      if (isLoggedIn) {
+        loginBtn.classList.add('hidden');
+        loginBtn.classList.remove('flex');
+        logoutBtn.classList.remove('hidden');
+        logoutBtn.classList.add('flex');
+        newEntryBtn.classList.remove('hidden');
+        newEntryBtn.classList.add('flex');
+      } else {
+        loginBtn.classList.remove('hidden');
+        loginBtn.classList.add('flex');
+        logoutBtn.classList.add('hidden');
+        logoutBtn.classList.remove('flex');
+        newEntryBtn.classList.add('hidden');
+        newEntryBtn.classList.remove('flex');
+      }
+      
+      // Update admin actions visibility on all post cards
+      document.querySelectorAll('.admin-actions').forEach(el => {
+        el.style.display = isLoggedIn ? 'flex' : 'none';
+      });
+      
+      // Update admin-only sections in sidebar (Dashboard, Bookmarks, Quick Actions, Shortcuts)
+      document.querySelectorAll('.admin-only-section').forEach(el => {
+        el.style.display = isLoggedIn ? 'block' : 'none';
+      });
+      
+      // Update admin-only buttons (like category settings gear)
+      document.querySelectorAll('.admin-only-btn').forEach(el => {
+        el.style.display = isLoggedIn ? 'block' : 'none';
+      });
+    }
+
+    function openLoginModal() {
+      document.getElementById('login-modal').classList.remove('hidden');
+      document.getElementById('login-modal').classList.add('flex');
+      document.getElementById('login-password').value = '';
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('login-password').focus();
+    }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.add('hidden');
+      document.getElementById('login-modal').classList.remove('flex');
+    }
+
+    function attemptLogin() {
+      const password = document.getElementById('login-password').value;
+      
+      if (password === ADMIN_PASSWORD) {
+        localStorage.setItem(AUTH_KEY, 'authenticated');
+        isLoggedIn = true;
+        closeLoginModal();
+        updateAuthUI();
+        renderPosts(); // Re-render to show admin controls
+        showToast('Welcome back! You are now logged in.', 'success');
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+        document.getElementById('login-password').value = '';
+        document.getElementById('login-password').focus();
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem(AUTH_KEY);
+      isLoggedIn = false;
+      updateAuthUI();
+      renderPosts(); // Re-render to hide admin controls
+      showToast('You have been logged out.', 'info');
+    }
+
+    function requireAuth(callback) {
+      if (!isLoggedIn) {
+        openLoginModal();
+        return false;
+      }
+      if (callback) callback();
+      return true;
+    }
+
+    // =====================
+    // Sidebar Functions
+    // =====================
+
+    function renderLatestPosts() {
+      const posts = loadPosts()
+        .filter(p => !p.isDraft)
+        .sort((a, b) => new Date(b.date) - new Date(a.date))
+        .slice(0, 5);
+      
+      const container = document.getElementById('latest-posts-list');
+      if (!container) return;
+      
+      if (posts.length === 0) {
+        container.innerHTML = '<p class="text-sm text-muted">No posts yet</p>';
+        return;
+      }
+      
+      container.innerHTML = posts.map(post => {
+        const date = new Date(post.date).toLocaleDateString('en-US', { 
+          month: 'short', day: 'numeric' 
+        });
+        return `
+          <div class="latest-post-item flex items-start gap-3 p-2 rounded-lg hover:bg-secondary cursor-pointer transition-all" onclick="openPostDetail(${post.id})">
+            <div class="w-2 h-2 rounded-full mt-2 flex-shrink-0" style="background: ${getCategoryColor(post.category)}"></div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-medium text-primary truncate">${post.title || 'Untitled'}</p>
+              <p class="text-xs text-muted">${date}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =====================
+    // All Titles Modal
+    // =====================
+    let allTitlesCurrentFilter = 'all';
+
+    function openAllTitles() {
+      document.getElementById('all-titles-modal').classList.remove('hidden');
+      document.getElementById('all-titles-modal').classList.add('flex');
+      populateCategoryFilter();
+      filterAllTitles('all');
+    }
+
+    function closeAllTitles() {
+      document.getElementById('all-titles-modal').classList.add('hidden');
+      document.getElementById('all-titles-modal').classList.remove('flex');
+    }
+
+    function populateCategoryFilter() {
+      const categories = loadCategories();
+      const select = document.getElementById('all-titles-category-filter');
+      select.innerHTML = '<option value="">All Categories</option>';
+      
+      Object.keys(categories).forEach(cat => {
+        const option = document.createElement('option');
+        option.value = cat;
+        option.textContent = cat;
+        select.appendChild(option);
+      });
+    }
+
+    function filterAllTitles(filter) {
+      allTitlesCurrentFilter = filter;
+      
+      // Update active filter button
+      document.querySelectorAll('.all-titles-filter').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.filter === filter) {
+          btn.classList.add('active');
+        }
+      });
+      
+      const categoryFilter = document.getElementById('all-titles-category-filter').value;
+      let posts = loadPosts();
+      
+      // Apply status filter
+      if (filter === 'published') {
+        posts = posts.filter(p => !p.isDraft);
+      } else if (filter === 'drafts') {
+        posts = posts.filter(p => p.isDraft);
+      }
+      
+      // Apply category filter
+      if (categoryFilter) {
+        posts = posts.filter(p => p.category === categoryFilter);
+      }
+      
+      // Sort by date (newest first)
+      posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+      
+      renderAllTitlesList(posts);
+    }
+
+    function renderAllTitlesList(posts) {
+      const container = document.getElementById('all-titles-list');
+      const countEl = document.getElementById('all-titles-count');
+      const categories = loadCategories();
+      
+      countEl.textContent = `${posts.length} post${posts.length !== 1 ? 's' : ''}`;
+      
+      if (posts.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12">
+            <svg class="w-12 h-12 mx-auto text-muted mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <p class="text-muted">No posts found</p>
+          </div>
+        `;
+        return;
+      }
+      
+      container.innerHTML = posts.map(post => {
+        const date = new Date(post.date).toLocaleDateString('en-US', { 
+          month: 'short', day: 'numeric', year: 'numeric' 
+        });
+        const categoryColor = getCategoryColor(post.category);
+        
+        return `
+          <div class="title-item" onclick="openPostDetail(${post.id}); closeAllTitles();">
+            <div class="title-text">${post.title || 'Untitled'}</div>
+            <div class="title-meta">
+              ${post.isDraft ? '<span class="title-draft">Draft</span>' : ''}
+              <span class="title-category" style="background: ${categoryColor}">${post.category || 'Uncategorized'}</span>
+              <span>${date}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =====================
+    // Initialize
+    // =====================
+    seedIfEmpty();
+    applyTheme(loadSettings().darkMode);
+    checkAuth(); // Check login status
+    renderLatestPosts(); // Render recent posts in sidebar
+    renderPosts();
+  </script>
+</body>
+</html>
